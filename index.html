@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141a33">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="勉強クエスト">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>勉強クエスト</title>
+  <meta name="claude:search" content="勉強時間をゲームのごほうびに変える、学生向けの勉強タイマーアプリ。科目を選んでポモドーロで勉強すると、コインと冒険チケットがもらえ、ガチャで集めた仲間を育てて冒険で魔王に挑む。夜空のような暗い画面に、カラフルなキャラクターと派手な演出。勉強記録、学習管理、ゲーミフィケーション、RPG風の勉強アプリ。">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="hud"></header>
+    <main id="screen"></main>
+    <nav id="tabs">
+      <button data-tab="timer"><span>⏱️</span>勉強</button>
+      <button data-tab="adventure"><span>⚔️</span>冒険</button>
+      <button data-tab="gacha"><span>🎰</span>ガチャ</button>
+      <button data-tab="team"><span>🐾</span>仲間</button>
+      <button data-tab="record"><span>📊</span>記録</button>
+    </nav>
+  </div>
+  <div id="overlay" hidden></div>
+  <div id="toasts"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/gacha.js"></script>
+  <script src="js/rpg.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    // インストール（ホーム画面に追加）とオフライン対応。https か localhost のときだけ有効
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
