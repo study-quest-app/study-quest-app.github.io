@@ -1,7 +1,7 @@
 // 勉強クエスト service worker: オフラインでも開けるようにする
 // アプリ本体はネット優先（更新がすぐ届く）、オフライン時はキャッシュを使う。
 // フォントはキャッシュ優先。
-const CACHE = 'study-quest-v1';
+const CACHE = 'study-quest-v2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/data.js', 'js/store.js', 'js/timer.js', 'js/gacha.js', 'js/rpg.js', 'js/art.js', 'js/fx.js', 'js/ui.js',

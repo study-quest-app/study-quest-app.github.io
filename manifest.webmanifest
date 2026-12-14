@@ -3,7 +3,7 @@
   "short_name": "勉強クエスト",
   "description": "勉強時間がコインと冒険チケットに変わる、ガチャとRPGの勉強タイマー",
   "lang": "ja",
-  "id": "./",
+  "id": "/study-quest/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
